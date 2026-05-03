@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "ProjectData": {
+      "title": "ProjectData",
+      "description": "A design proposal project",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string" },
+        "projectName": { "type": "string" },
+        "status": { "type": "string", "enum": ["draft", "presenting", "completed"] },
+        "coverImage": { "type": "string" },
+        "lastEdited": { "type": "string" },
+        "slides": { "type": "array" },
+        "uid": { "type": "string" }
+      },
+      "required": ["clientName", "projectName", "status", "uid"]
+    },
+    "PortfolioProject": {
+      "title": "PortfolioProject",
+      "description": "A portfolio item",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "location": { "type": "string" },
+        "year": { "type": "string" },
+        "image": { "type": "string" },
+        "uid": { "type": "string" }
+      },
+      "required": ["title", "location", "year", "uid"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "A client booking",
+      "type": "object",
+      "properties": {
+        "client": { "type": "string" },
+        "source": { "type": "string", "enum": ["Redbook", "WeChat", "Referral"] },
+        "time": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "confirmed"] },
+        "uid": { "type": "string" }
+      },
+      "required": ["client", "source", "time", "status", "uid"]
+    },
+    "AgendaEvent": {
+      "title": "AgendaEvent",
+      "description": "An agenda event",
+      "type": "object",
+      "properties": {
+        "time": { "type": "string" },
+        "title": { "type": "string" },
+        "type": { "type": "string", "enum": ["meeting", "site", "workshop"] },
+        "uid": { "type": "string" }
+      },
+      "required": ["time", "title", "type", "uid"]
+    },
+    "AIImage": {
+      "title": "AIImage",
+      "description": "An AI generated image",
+      "type": "object",
+      "properties": {
+        "imageUrl": { "type": "string" },
+        "prompt": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "uid": { "type": "string" }
+      },
+      "required": ["imageUrl", "prompt", "createdAt", "uid"]
+    }
+  },
+  "firestore": {
+    "/proposals/{proposalId}": {
+      "schema": { "$ref": "#/entities/ProjectData" },
+      "description": "Stores design proposals"
+    },
+    "/portfolio/{portfolioId}": {
+      "schema": { "$ref": "#/entities/PortfolioProject" },
+      "description": "Stores portfolio projects"
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Stores client bookings"
+    },
+    "/agenda/{eventId}": {
+      "schema": { "$ref": "#/entities/AgendaEvent" },
+      "description": "Stores agenda events"
+    },
+    "/ai_images/{imageId}": {
+      "schema": { "$ref": "#/entities/AIImage" },
+      "description": "Stores AI generated images"
+    }
+  }
+}
